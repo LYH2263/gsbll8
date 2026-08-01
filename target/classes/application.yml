@@ -1,0 +1,23 @@
+spring:
+  application:
+    name: sixianghui
+  datasource:
+    url: jdbc:mysql://db:3306/sixianghui?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8
+    username: root
+    password: root
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  sql:
+    init:
+      mode: always
+
+mybatis:
+  configuration:
+    map-underscore-to-camel-case: true
+
+server:
+  port: 8748
+  servlet:
+    encoding:
+      charset: UTF-8
+      force: true
+      enabled: true

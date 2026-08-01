@@ -1,0 +1,34 @@
+services:
+  app:
+    build: .
+    ports:
+      - "8748:8748"
+    depends_on:
+      - db
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:mysql://db:3306/sixianghui?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8
+      - SPRING_DATASOURCE_USERNAME=root
+      - SPRING_DATASOURCE_PASSWORD=root
+    networks:
+      - sixianghui-network
+
+  db:
+    image: mysql:8.0
+    ports:
+      - "33748:3306"
+    environment:
+      - MYSQL_ROOT_PASSWORD=root
+      - MYSQL_DATABASE=sixianghui
+    volumes:
+      - ./sql/init.sql:/docker-entrypoint-initdb.d/init.sql
+      - mysql_data:/var/lib/mysql
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    networks:
+      - sixianghui-network
+
+networks:
+  sixianghui-network:
+    driver: bridge
+
+volumes:
+  mysql_data:
